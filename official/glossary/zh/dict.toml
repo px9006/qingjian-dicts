@@ -2,7 +2,7 @@ id = "glossary-zh"
 name = "英汉释义表"
 kind = "glossary"
 language = "zh"
-version = "1.0.0"
+version = "1.0.1"
 description = "英文词的中文释义，显示在候选词右侧。"
 author = { name = "青简", url = "https://qingjian.app" }
 homepage = "https://github.com/qingjian-team/qingjian-dicts"
