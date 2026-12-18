@@ -182,7 +182,7 @@ def check_text(file: Path, kind: str, fmt: str) -> list[str]:
             if len(fields) != 2 or len(fields[0]) != 1 or not fields[1] or set(fields[1]) - set("1235n"):
                 errors.append(f"{file.name}:{number} 笔画表要写成「字\\t笔顺」，笔顺只用 1 2 3 5 n")
         elif fmt == "tsv" and kind == "reigns":
-            ok = len(fields) == 7
+            ok = len(fields) == 8 and fields[7] in ("0", "1")
             if ok:
                 try:
                     sy, sm, ey, em = int(fields[3]), int(fields[4]), int(fields[5]), int(fields[6])
@@ -191,7 +191,7 @@ def check_text(file: Path, kind: str, fmt: str) -> list[str]:
                 except ValueError:
                     ok = False
             if not ok:
-                errors.append(f"{file.name}:{number} 年号表要写成「朝代\\t年号\\t君主\\t起年\\t起月\\t止年\\t止月」，起止年整数、月 0–12 且不早于起年")
+                errors.append(f"{file.name}:{number} 年号表要写成「时期\\t年号\\t君主\\t起年\\t起月\\t止年\\t止月\\t主线」，起止年整数、月 0–12 且不早于起年，主线写 0 或 1")
         elif fmt == "tsv" and kind == "pronunciation":
             if len(fields) != 2 or not (fields[1].startswith("/") and fields[1].endswith("/") and len(fields[1]) > 2):
                 errors.append(f"{file.name}:{number} 音标表要写成「词\\t/音标/」")
