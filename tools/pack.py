@@ -93,7 +93,7 @@ def build_qj(directory: Path, meta: dict, stage: Path) -> Path:
         out = stage / f"{meta['id']}.qj"
         dictionary = directory / meta["dictionary"]
         # 笔画表写的是键位（h s p n z），要转成 pack codes 读的数字笔顺；
-        # 部首这类字母码表（codes = "letters"）原样交给 pack codes。
+        # 首部件这类字母码表（codes = "letters"）原样交给 pack codes。
         table = Path(inputs[0]) if meta.get("codes") == "letters" else stroke_digits(Path(inputs[0]), stage)
         args = ["pack", "codes", "--stroke", str(table), "--dict", str(dictionary), "--output", str(out)]
     elif kind == "pronunciation":
